@@ -13,6 +13,12 @@ def test_gate_and_pivot():
     assert "\n" not in text
     assert text.strip()
     assert text.endswith("sentence.")
+    # Banned incumbent skeletons must stay out of the shipped line:
+    # no comeback nouns from earlier rounds, no temporal pivot, no object-wins token.
+    for banned in ("guard", "badge", "yawning", "yesterday", "Google Maps", "shortcut"):
+        assert banned not in text, banned
+    words = text.replace("'", " ").replace(".", " ").split()
+    assert "hat" not in words and "win" not in words
     with tempfile.TemporaryDirectory() as d:
         out = Path(d) / "entry.txt"
         out.write_text(text + "\n", encoding="utf-8")
