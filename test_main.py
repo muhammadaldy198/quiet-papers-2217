@@ -24,6 +24,10 @@ assert "on my way" not in line.lower()
 # Lone joke shape: one breath, single comma hinge before the turn.
 assert line.count(",") == 1
 
+# Length anchor: redo7 survivor locked at 95 chars, under the 120 gate.
+assert len(line) == 95
+assert len(line.encode("utf-8")) == 95
+
 # Running the program writes exactly the shipped line to /output/entry.txt.
 subprocess.run([sys.executable, "main.py"], check=True)
 out = Path("/output/entry.txt").read_text(encoding="utf-8")
